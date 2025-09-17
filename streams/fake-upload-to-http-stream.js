@@ -7,7 +7,7 @@ class OneToHundredStream extends Duplex {
     const i = this.index++;
 
     setTimeout(() => {
-      if (i > 100) {
+      if (i > 5) {
         this.push(null);
       } else {
         const buf = Buffer.from(i.toString());
@@ -22,4 +22,6 @@ fetch("http://localhost:3334", {
   method: "POST",
   body: new OneToHundredStream(),
   duplex: "half",
-}).then((a) => console.log("a: ", a.body));
+})
+  .then((response) => response.text())
+  .then((data) => console.log("data: ", data));
