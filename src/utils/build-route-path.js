@@ -5,9 +5,7 @@ export function buildRoutePath(path) {
     /(?<$1>[a-z0-9\-_]+)/
   );
 
-  const pathRegex = new RegExp(`^${pathWithparams}`);
+  const pathRegex = new RegExp(`^${pathWithparams}(?<query>\\?(.*))?$`);
 
   return pathRegex;
-
-  // return Array.from(path.matchAll(routeParametersRegex));
 }
